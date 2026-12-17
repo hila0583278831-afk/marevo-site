@@ -365,6 +365,26 @@
   .dv-l b{font-family:"Anton",sans-serif;font-weight:400;font-size:30px;letter-spacing:.02em;color:#fff}
   .dv:hover .dv-l,.dv.spin .dv-l,.dv:focus-visible .dv-l{opacity:1;transform:translate(-50%,0)}
   .mask{position:absolute;inset:-2%;width:104%;height:104%;opacity:0;transform-origin:50% 45%;pointer-events:none}
+  .dc{position:absolute;z-index:4;left:10%;top:22%;width:260px;padding:18px 20px 16px;border-radius:22px;background:linear-gradient(180deg,rgba(4,30,42,.55),rgba(2,18,28,.65));border:1px solid rgba(127,243,251,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#dffaff;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease;pointer-events:none;box-shadow:0 0 40px rgba(63,224,236,.12) inset}
+  .dc.show{opacity:1;transform:none}
+  .dc.right{left:auto;right:10%}
+  .dc-top{display:flex;align-items:center;gap:8px;font-family:"Akrobat",sans-serif;font-size:13px;letter-spacing:.2em;color:#7ff3fb}
+  .dc-dot{width:7px;height:7px;border-radius:50%;background:#3fe0ec;box-shadow:0 0 10px #3fe0ec;animation:dcb 2.4s ease-in-out infinite}
+  @keyframes dcb{50%{opacity:.25}}
+  .dc h4{font-family:"Almoni",sans-serif;font-weight:900;font-size:26px;line-height:1.05;margin:12px 0 8px;color:#fff}
+  .dc p{font-size:14px;line-height:1.55;color:rgba(223,250,255,.75);margin-bottom:12px}
+  .dc-gauge{position:relative;width:132px;height:132px;margin:12px auto 8px}
+  .dc-gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .dc-track{fill:none;stroke:rgba(127,243,251,.14);stroke-width:7}
+  .dc-arc{fill:none;stroke:#3fe0ec;stroke-width:7;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:0;filter:drop-shadow(0 0 6px rgba(63,224,236,.7))}
+  .dc-num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+  .dc-num b{font-family:"Anton",sans-serif;font-weight:400;font-size:46px;color:#fff}
+  .dc-num small{display:block;font-size:13px;color:#7ff3fb;margin-top:4px}
+  .dc-lbl{text-align:center;font-size:15px;font-weight:700;margin-bottom:10px}
+  .dc-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:rgba(223,250,255,.65);border-top:1px solid rgba(127,243,251,.15);padding-top:9px}
+  .dc-row span:last-child{color:#7ff3fb}
+  .dc-note{font-size:10px;color:rgba(223,250,255,.4);margin-top:8px;text-align:center}
+  @media (max-width:700px){ .dc h4{font-size:20px;margin:6px 0 4px} .dc p{font-size:12px;margin-bottom:8px} .dc{left:50%;top:9%;width:min(78vw,290px);padding:12px 14px;transform:translate(-50%,10px)} .dc.show{transform:translate(-50%,0)} .dc-gauge{width:96px;height:96px;margin:6px auto 4px} .dc-num b{font-size:32px} .dc-note{display:none} }
   .hud{position:absolute;left:0;right:0;bottom:12%;display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(220,248,255,.8);font-size:14px;letter-spacing:.04em;opacity:0;pointer-events:none;text-shadow:0 1px 8px rgba(0,20,35,.8)}
   .hud b{color:#3fe0ec;font-weight:700}
   .hud .hint{font-size:13px;color:rgba(220,248,255,.6)}
@@ -586,10 +606,10 @@
   <div class="dive" id="dive" aria-label="עולם המים">
     <canvas id="diveGl" aria-hidden="true"></canvas>
     <div class="dw" id="dw">
-      <button class="dv" data-a="0" data-y="4" data-s="1" style="--w:min(44vw,600px)"><img src="assets/hydro-one.webp" alt="HYDRO·ONE"><span class="dv-l"><b dir="ltr">HYDRO·ONE</b>אופני מים. לחצו לסיבוב</span></button>
-      <button class="dv" data-a="1.57" data-y="-6" data-s=".9" style="--w:min(52vw,700px)"><img src="assets/row-one.webp" alt="ROW·ONE"><span class="dv-l"><b dir="ltr">ROW·ONE</b>חתירה מתחת למים. לחצו לסיבוב</span></button>
-      <button class="dv" data-a="3.14" data-y="2" data-s="1" style="--w:min(46vw,620px)"><img src="assets/stride-one.webp" alt="STRIDE·ONE"><span class="dv-l"><b dir="ltr">STRIDE·ONE</b>הליכה מתחת למים. לחצו לסיבוב</span></button>
-      <button class="dv" data-a="4.71" data-y="-3" data-s=".95" style="--w:min(46vw,620px)"><img src="assets/lift-one.webp" alt="LIFT·ONE"><span class="dv-l"><b dir="ltr">LIFT·ONE</b>כוח מתחת למים. לחצו לסיבוב</span></button>
+      <button class="dv" data-a="0" data-y="4" data-s="1" style="--w:min(44vw,600px)"><img src="assets/hydro-diver.webp" alt="HYDRO·ONE"><span class="dv-l"><b dir="ltr">HYDRO·ONE</b>אופני מים. לחצו לסיבוב</span></button>
+      <button class="dv" data-a="1.57" data-y="-6" data-s=".9" style="--w:min(52vw,700px)"><img src="assets/row-diver.webp" alt="ROW·ONE"><span class="dv-l"><b dir="ltr">ROW·ONE</b>חתירה מתחת למים. לחצו לסיבוב</span></button>
+      <button class="dv" data-a="3.14" data-y="2" data-s="1" style="--w:min(46vw,620px)"><img src="assets/stride-diver.webp" alt="STRIDE·ONE"><span class="dv-l"><b dir="ltr">STRIDE·ONE</b>הליכה מתחת למים. לחצו לסיבוב</span></button>
+      <button class="dv" data-a="4.71" data-y="-3" data-s=".95" style="--w:min(46vw,620px)"><img src="assets/lift-diver.webp" alt="LIFT·ONE"><span class="dv-l"><b dir="ltr">LIFT·ONE</b>כוח מתחת למים. לחצו לסיבוב</span></button>
     </div>
     <svg class="mask" id="mask" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -605,6 +625,12 @@
       <path fill="#05090c" fill-rule="evenodd" d="M-200,-200 H1200 V800 H-200 Z M80,125 C80,45 200,28 500,28 C800,28 920,45 920,125 L935,385 C940,485 862,548 760,548 C660,548 604,508 566,478 C544,461 522,455 500,455 C478,455 456,461 434,478 C396,508 340,548 240,548 C138,548 60,485 65,385 Z"/>
       <path fill="none" stroke="rgba(160,230,240,.22)" stroke-width="3" vector-effect="non-scaling-stroke" d="M80,125 C80,45 200,28 500,28 C800,28 920,45 920,125 L935,385 C940,485 862,548 760,548 C660,548 604,508 566,478 C544,461 522,455 500,455 C478,455 456,461 434,478 C396,508 340,548 240,548 C138,548 60,485 65,385 Z"/>
     </svg>
+    <div class="dc" id="dc" aria-live="polite">
+      <div class="dc-top"><span class="dc-dot"></span><span id="dcModel" dir="ltr">HYDRO·ONE</span></div>
+      <h4 id="dcTitle">רוכבים בתוך המים</h4>
+      <p id="dcText">יושבים, המים עולים עד המותניים ומתחילים לדווש. כל סיבוב פוגש התנגדות רכה מכל הכיוונים.</p>
+      <div class="dc-row"><span id="dcFrom">ביבשה 70 ק״ג</span><span id="dcTo">במים כ־25 ק״ג</span></div>
+    </div>
     <div class="hud" id="hud"><span>עומק <b id="depth" dir="ltr">0.0 m</b></span><span class="hint">גררו כדי להסתכל מסביב · לחצו על מכשיר כדי לשחק בו</span></div>
     <div class="dive-white" id="diveWhite"></div>
   </div>
@@ -1096,6 +1122,25 @@ void main(){
     const track = document.getElementById('track'), hero = document.getElementById('hero'), dive = document.getElementById('dive'), device = document.getElementById('device');
     const cv = document.getElementById('diveGl'), dw = document.getElementById('dw'), mask = document.getElementById('mask'), hud = document.getElementById('hud'), white = document.getElementById('diveWhite'), depthEl = document.getElementById('depth');
     const items = [...dw.querySelectorAll('.dv')].map(el => ({el, a:+el.dataset.a, y:+el.dataset.y, s:+el.dataset.s, ph:Math.random()*6}));
+    const DC = [
+      {m:'HYDRO·ONE', t:'רוכבים בתוך המים', x:'יושבים, המים עולים עד המותניים ומתחילים לדווש. כל סיבוב פוגש התנגדות רכה מכל הכיוונים.', a:'ביבשה 70 ק״ג', b:'במים מרגישים כ־25 ק״ג'},
+      {m:'ROW·ONE', t:'חותרים נגד הזרם', x:'מושכים את הידית אחורה, והמים מחזירים כוח בכל משיכה. גב, ידיים ורגליים עובדים יחד.', a:'התנגדות באוויר: פי 1', b:'במים: עד פי 12'},
+      {m:'STRIDE·ONE', t:'הולכים בלי לדפוק את הברכיים', x:'צועדים על מסלול שקוע במים. הגוף קל יותר, הצעד ארוך יותר, והברכיים נחות.', a:'עומס על מסלול: 100%', b:'במים: כחצי'},
+      {m:'LIFT·ONE', t:'מרימים בלי לקרוס', x:'משקולות אמיתיות, אבל המים מאטים כל תנועה. השרירים עובדים קשה, המפרקים מוגנים.', a:'משקולת רגילה: כיוון 1', b:'במים: התנגדות מכל צד'}
+    ];
+    const dc = document.getElementById('dc');
+    let dcCur = -1, dcTm = null;
+    const showDc = i => {
+      if(i === dcCur) return; dcCur = i;
+      dc.classList.remove('show'); clearTimeout(dcTm);
+      if(i < 0) return;
+      dcTm = setTimeout(() => {
+        const c = DC[i];
+        document.getElementById('dcModel').textContent = c.m; document.getElementById('dcTitle').textContent = c.t;
+        document.getElementById('dcText').textContent = c.x; document.getElementById('dcFrom').textContent = c.a; document.getElementById('dcTo').textContent = c.b;
+        dc.classList.add('show');
+      }, 350);
+    };
     const noMo = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = (v, a=0, b=1) => Math.min(b, Math.max(a, v)), seg = (d, a, b) => clamp((d - a) / (b - a));
     const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
@@ -1203,6 +1248,10 @@ void main(){
         yaw += (yawT - yaw) * .045; pitch += (pitchT - pitch) * .045;
         if(gl){ gl.uniform1f(U.T, noMo ? 0 : t); gl.uniform1f(U.Y, yaw); gl.uniform1f(U.P, pitch); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
         const cx = innerWidth / 2, cy = innerHeight / 2, ppr = innerWidth * (innerWidth < 700 ? 1.05 : .6);
+        let best = -1, bd = .45;
+        items.forEach((it, i) => { let dd = it.a - yaw; dd = Math.abs(Math.atan2(Math.sin(dd), Math.cos(dd))); if(dd < bd){ bd = dd; best = i; } });
+        showDc(live ? best : -1);
+        if(best >= 0 && innerWidth >= 700){ let db = items[best].a - yaw; db = Math.atan2(Math.sin(db), Math.cos(db)); dc.classList.toggle('right', db < 0); }
         items.forEach(it => {
           let d = it.a - yaw; d = Math.atan2(Math.sin(d), Math.cos(d));
           const ad = Math.abs(d), el = it.el;
