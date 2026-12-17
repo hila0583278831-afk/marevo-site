@@ -456,9 +456,19 @@
   @keyframes spin{to{transform:rotate(360deg)}}
 
   /* entry */
-  .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
-  .loader span{font-family:"Almoni",sans-serif;font-weight:900;font-size:30px;letter-spacing:-.035em;color:var(--ink);text-transform:lowercase}
-  .loader i{position:absolute;left:50%;top:calc(50% + 26px);width:0;height:1px;background:var(--aqua);transform:translateX(-50%);animation:line 1s var(--ease) forwards}
+  .loader{position:fixed;inset:0;z-index:100;background:#16181c;display:grid;place-items:center;transition:opacity .5s ease,visibility .5s}
+  .lg{display:flex;align-items:center;direction:ltr}
+  .lg-mark{width:84px;height:84px;flex:none;transform:scale(0);animation:lgPop .5s cubic-bezier(.3,1.5,.5,1) .05s forwards}
+  .lg-mark path{stroke-dasharray:40;stroke-dashoffset:40;animation:lgDraw .45s ease-out forwards}
+  .lg-mark .lw1{animation-delay:.3s} .lg-mark .lw2{animation-delay:.4s}
+  .lg-word{display:block;overflow:hidden;max-width:0;animation:lgOpen .5s cubic-bezier(.7,0,.2,1) .65s forwards}
+  .lg-word > span{display:block;padding-left:18px;white-space:nowrap;font-family:"Almoni",sans-serif;font-weight:900;font-size:76px;line-height:1;letter-spacing:-.035em;color:#f4f1ea;transform:translateX(-30px);opacity:0;animation:lgWord .5s ease-out .7s forwards}
+  .lg-word i{font-style:normal;color:#3fe0ec}
+  @keyframes lgPop{to{transform:scale(1)}}
+  @keyframes lgDraw{to{stroke-dashoffset:0}}
+  @keyframes lgOpen{to{max-width:360px}}
+  @keyframes lgWord{to{transform:none;opacity:1}}
+  @media (max-width:600px){ .lg-mark{width:56px;height:56px} .lg-word > span{font-size:50px;padding-left:12px} }
   @keyframes line{to{width:120px}}
   .loaded .loader{opacity:0;visibility:hidden}
   .loaded .mega .w{animation:wordIn 1.6s var(--ease) .1s forwards}
@@ -501,7 +511,12 @@
 </head>
 <body>
 
-<div class="loader" aria-hidden="true"><span>MAREVO</span><i></i></div>
+<div class="loader" aria-hidden="true"><div class="lg">
+  <svg class="lg-mark" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#3fe0ec"/>
+    <path class="lw1" d="M5 19.5c2.4 0 2.4-2.6 4.8-2.6s2.4 2.6 4.8 2.6 2.4-2.6 4.8-2.6 2.4 2.6 4.8 2.6 2.4-2.6 4.8-2.6" fill="none" stroke="#16181c" stroke-width="2.4" stroke-linecap="round"/>
+    <path class="lw2" d="M8 24.5c2.2 0 2.2-2 4.5-2s2.2 2 4.5 2 2.2-2 4.5-2 2.2 2 4.5 2" fill="none" stroke="#16181c" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
+  <span class="lg-word"><span>marevo<i>.</i></span></span>
+</div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wfx" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
   <feTurbulence id="wturb" type="fractalNoise" baseFrequency="0.004 0.011" numOctaves="2" seed="3" result="n"/>
@@ -750,7 +765,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let seen = null; try { seen = sessionStorage.getItem('marevo-seen'); } catch(e){}
-  const wait = reduce || seen ? 0 : 1100;
+  const wait = reduce ? 0 : 1450;
   const imgs = [...document.images].filter(i => i.loading !== 'lazy');
   const ready = Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })));
   const water = document.getElementById('water');
