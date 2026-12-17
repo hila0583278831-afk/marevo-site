@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAREVO — HYDRO·ONE</title>
+<meta name="claude:search" content="A dark, luxurious website hero for a fictional aqua-cycling brand. A black leather water-bike pod with a round porthole sits in front of a giant Bodoni HYDRO headline while a real turquoise water jet sprays from it, and the cursor leaves water ripples. Landing page hero, product launch, fitness device showcase.">
+<style>
+  @font-face{font-family:"Bodoni";src:url(fonts/bod_r.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Bodoni";src:url(fonts/bod_i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+  @font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Akrobat";src:url(fonts/akrobat-light.woff2) format("woff2");font-weight:300;font-display:swap}
+  @font-face{font-family:"Akrobat";src:url(fonts/akrobat-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Akrobat";src:url(fonts/akrobat-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+
+  :root{
+    --bg:#04080a;
+    --ink:#f4f1ea;
+    --muted:rgba(244,241,234,.56);
+    --line:rgba(244,241,234,.12);
+    --aqua:#3fe0ec;
+    --display:"Bodoni", "Didot", "Bodoni 72", Georgia, serif;
+    --sans:"Akrobat", "Helvetica Neue", Arial, sans-serif;
+    --pad: clamp(20px, 3.6vw, 60px);
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  .hero{
+    position:relative; min-height:100vh; min-height:100svh; overflow:hidden; isolation:isolate;
+    background:
+      radial-gradient(55% 50% at 42% 60%, rgba(63,224,236,.13), transparent 70%),
+      radial-gradient(35% 35% at 88% 8%, rgba(20,120,135,.16), transparent 70%),
+      linear-gradient(180deg, #061015 0%, var(--bg) 55%, #020405 100%);
+  }
+  .grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  /* nav */
+  .nav{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;align-items:flex-start;justify-content:space-between;padding:24px var(--pad) 0}
+  .nav-links,.nav-meta{display:flex;gap:30px;align-items:center;font-size:15px;font-weight:400;letter-spacing:.06em;padding-top:12px}
+  .nav-links a,.nav-meta a{color:var(--muted);transition:color .3s}
+  .nav-links a:hover,.nav-meta a:hover{color:var(--ink)}
+  .brand-tab{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--ink);color:#04080a;
+    padding:16px 46px 14px;border-radius:0 0 26px 26px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    box-shadow:0 24px 60px -24px rgba(63,224,236,.4)}
+  .brand-tab::before,.brand-tab::after{content:"";position:absolute;top:0;width:26px;height:26px}
+  .brand-tab::before{left:-26px;border-top-right-radius:26px;box-shadow:10px -10px 0 0 var(--ink)}
+  .brand-tab::after{right:-26px;border-top-left-radius:26px;box-shadow:-10px -10px 0 0 var(--ink)}
+  .logo{font-family:var(--display);font-size:27px;letter-spacing:.22em;line-height:1;padding-left:.22em}
+  .logo-sub{font-family:var(--display);font-style:italic;font-size:13px;color:#4a5558}
+  .nav-meta .reserve{color:var(--ink)!important;border:1px solid var(--line);padding:11px 20px;border-radius:99px;background:rgba(244,241,234,.03);backdrop-filter:blur(10px)}
+  .nav-meta .reserve:hover{border-color:rgba(63,224,236,.6)}
+
+  .stage{position:relative;height:100vh;height:100svh;min-height:720px}   /* no z-index: keeps the water's screen blend working */
+
+  .tag{position:absolute;z-index:6;left:var(--pad);top:clamp(124px,16vh,170px);display:flex;align-items:center;gap:14px;font-size:13px;font-weight:400;letter-spacing:.06em;color:var(--muted)}
+  .tag::before{content:"";width:46px;height:1px;background:var(--aqua)}
+  .tag b{font-weight:600;color:var(--ink)}
+
+  /* giant word, behind the pod */
+  .mega{position:absolute;z-index:1;left:42%;top:42%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;line-height:.78;white-space:nowrap}
+  .mega .w{display:inline-block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(150px,24vw,460px);letter-spacing:-.005em;padding:.14em .02em .04em;
+    background:linear-gradient(180deg,#fbf9f4 0%,#f4f1ea 55%,#bfeef2 82%,rgba(63,224,236,.18) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    opacity:0;transform:translateY(40px);filter:blur(12px)}
+  .mega.ghost{z-index:4}
+  .mega.ghost .w{background:none;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.16)}
+  .mega .intro{position:absolute;left:.1em;top:-.35em;font-family:var(--display);font-style:italic;font-size:clamp(26px,2.8vw,50px);color:var(--ink);opacity:0;transform:translateY(14px)}
+
+  /* pod + water: the wrapper has no transform or z-index, so the water blends with the whole scene */
+  .device{position:absolute;left:calc(42% - min(37vw,660px)/2);bottom:clamp(16px,7vh,80px);width:min(37vw,660px);aspect-ratio:1500/1312}
+  .pod{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(50px) scale(.97);
+    filter:drop-shadow(0 40px 60px rgba(0,0,0,.85)) drop-shadow(0 0 40px rgba(63,224,236,.1))}
+  .water{position:absolute;z-index:3;left:44%;bottom:64%;width:54%;aspect-ratio:3/4;transform:translateX(-50%);pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 1.2s ease}
+  .water video,.water img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:contrast(1.18) brightness(.96) saturate(1.05)}
+  .water img{display:none}
+  /* soft dark pool behind the water so it reads against the white headline, like the ad */
+  .shade{position:absolute;z-index:3;left:44%;bottom:60%;width:62%;aspect-ratio:3/4;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.2s ease;
+    background:radial-gradient(46% 50% at 50% 52%,rgba(3,7,9,.92) 0%,rgba(3,7,9,.7) 45%,rgba(3,7,9,0) 75%);filter:blur(6px)}
+  .water.fallback video{display:none}.water.fallback img{display:block}
+  .puddle{position:absolute;z-index:1;left:50%;bottom:-3%;width:118%;height:17%;transform:translateX(-50%);opacity:0;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(63,224,236,.3),rgba(20,120,135,.1) 55%,transparent 72%);filter:blur(8px)}
+
+  canvas#ripples{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+
+  /* right column */
+  .info{position:absolute;z-index:6;right:var(--pad);top:50%;transform:translateY(-36%);width:min(320px,23vw)}
+  .info .model{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--aqua)}
+  .info h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(34px,3.2vw,54px);line-height:1.02;margin:14px 0 18px;letter-spacing:-.01em}
+  .info p{font-size:17px;line-height:1.6;color:var(--muted);max-width:30ch}
+  .specs{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+  .specs li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+  .specs li span:last-child{color:var(--ink);font-weight:400}
+
+  /* bottom-left */
+  .cta{position:absolute;z-index:6;left:var(--pad);bottom:clamp(30px,6vh,64px);display:flex;flex-direction:column;gap:22px;max-width:330px}
+  .cta p{font-family:var(--display);font-size:20px;line-height:1.4;color:var(--ink)}
+  .cta p em{color:var(--muted)}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:99px;font-size:14px;font-weight:600;letter-spacing:.04em;overflow:hidden;transition:transform .4s var(--ease),background .4s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--ink);color:#04080a}
+  .btn-primary:hover{background:var(--aqua)}
+  .btn-primary svg{width:15px;height:15px;transition:transform .4s var(--ease)}
+  .btn-primary:hover svg{transform:translateX(3px)}
+  .btn-ghost{color:var(--ink);border:1px solid var(--line);font-weight:400}
+  .btn-ghost:hover{border-color:rgba(244,241,234,.45)}
+
+  .rail{position:absolute;z-index:6;left:42%;bottom:clamp(22px,4vh,40px);transform:translateX(-50%);display:flex;align-items:center;gap:16px;font-family:var(--display);font-style:italic;font-size:15px;color:var(--muted)}
+  .rail .dots{display:flex;gap:8px}
+  .rail .dots i{width:28px;height:1px;background:rgba(244,241,234,.25)}
+  .rail .dots i.on{height:2px;background:var(--aqua)}
+
+  .seal{position:absolute;z-index:6;right:calc(var(--pad) + 6px);bottom:clamp(26px,5vh,56px);width:116px;height:116px}
+  .seal svg{width:100%;height:100%;animation:spin 26s linear infinite}
+  .seal text{font-family:var(--sans);font-weight:400;font-size:10px;letter-spacing:3.4px;fill:rgba(244,241,234,.7)}
+  .seal .core{position:absolute;inset:36px;border-radius:50%;border:1px solid rgba(63,224,236,.5);display:grid;place-items:center;font-family:var(--display);font-style:italic;font-size:20px;color:var(--aqua)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* entry */
+  .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+  .loader span{font-family:var(--display);font-size:22px;letter-spacing:.3em;color:var(--ink);opacity:.9;padding-left:.3em}
+  .loader i{position:absolute;left:50%;top:calc(50% + 26px);width:0;height:1px;background:var(--aqua);transform:translateX(-50%);animation:line 1s var(--ease) forwards}
+  @keyframes line{to{width:120px}}
+  .loaded .loader{opacity:0;visibility:hidden}
+  .loaded .mega .w{animation:wordIn 1.6s var(--ease) .1s forwards}
+  @keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+  .loaded .mega .intro{animation:fadeUp 1.2s var(--ease) .9s forwards}
+  .loaded .pod{animation:podIn 1.5s var(--ease) .45s forwards}
+  @keyframes podIn{to{opacity:1;transform:none}}
+  .loaded .puddle{animation:puddleIn 1.4s ease 1s forwards}
+  @keyframes puddleIn{to{opacity:1}}
+  .fade{opacity:0;transform:translateY(16px)}
+  .loaded .fade{animation:fadeUp 1.1s var(--ease) forwards;animation-delay:var(--d,1.2s)}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+
+  @media (max-height:860px){ .seal{display:none} .cta p{font-size:18px;max-width:270px} }
+  @media (max-width:1100px){ .info{width:250px} .info p{display:none} }
+  @media (max-width:860px){
+    .nav-links,.nav-meta,.tag,.seal,.rail{display:none}
+    .brand-tab{padding:12px 30px 10px}
+    .logo{font-size:22px}
+    .stage{min-height:760px}
+    .mega{left:50%;top:23%}
+    .mega .w{font-size:31vw}
+    .device{left:7vw;width:86vw;bottom:auto;top:30%}
+    .info{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:112px;transform:none}
+    .info h2{font-size:34px;margin:8px 0 10px}
+    .info p{display:none}
+    .btn{padding:14px 18px;font-size:13px}
+    .specs,.cta p{display:none}
+    .cta{right:var(--pad);max-width:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+    .water{opacity:1}
+    canvas#ripples{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="loader" aria-hidden="true"><span>MAREVO</span><i></i></div>
+
+<section class="hero" id="hero" aria-label="MAREVO HYDRO·ONE">
+  <nav class="nav">
+    <div class="nav-links">
+      <a href="#">The Pod</a>
+      <a href="#">Atelier</a>
+      <a href="#">Experience</a>
+    </div>
+    <a class="brand-tab" href="#" aria-label="MAREVO home">
+      <span class="logo">MAREVO</span>
+      <span class="logo-sub">ride the water</span>
+    </a>
+    <div class="nav-meta">
+      <a href="#">Journal</a>
+      <a class="reserve" href="#">Reserve a ride</a>
+    </div>
+  </nav>
+
+  <div class="stage">
+
+    <h1 class="mega" aria-label="Introducing HYDRO">
+      <span class="w">HYDRO</span>
+      <span class="intro">Introducing</span>
+    </h1>
+
+    <div class="device" id="device">
+      <div class="puddle"></div>
+      <img class="pod" id="pod" src="assets/hydro-one.webp" alt="HYDRO·ONE: a sculpted black leather pod with a round porthole onto a bike submerged in turquoise water">
+      <div class="shade" id="shade"></div>
+      <div class="water" id="water">
+        <video id="waterVid" muted loop playsinline autoplay preload="auto" poster="assets/swirl.jpg">
+          <source src="assets/swirl.webm" type="video/webm">
+          <source src="assets/swirl.mp4" type="video/mp4">
+        </video>
+        <img src="assets/swirl.jpg" alt="">
+      </div>
+    </div>
+
+
+    <canvas id="ripples"></canvas>
+
+    <aside class="info">
+      <div class="model fade" style="--d:1.7s">HYDRO·ONE</div>
+      <h2 class="fade" style="--d:1.8s">Ride within<br>the current.</h2>
+      <p class="fade" style="--d:1.95s">A sculpted leather shell, a porthole onto moving water, and a ride that feels weightless while the water quietly asks more of every turn.</p>
+      <ul class="specs fade" style="--d:2.1s">
+        <li><span>Shell</span><span>Hand-finished leather</span></li>
+        <li><span>Resistance</span><span>Living water</span></li>
+        <li><span>Impact on joints</span><span>None</span></li>
+        <li><span>Session</span><span>30 minutes</span></li>
+      </ul>
+    </aside>
+
+    <div class="cta">
+      <p class="fade" style="--d:2.05s">Thirty minutes that feel like a swim, <em>and work like a climb.</em></p>
+      <div class="btns fade" style="--d:2.2s">
+        <a class="btn btn-primary" href="#">Reserve a private ride
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#">Discover the pod</a>
+      </div>
+    </div>
+
+    <div class="rail fade" style="--d:2.3s"><span>Collection N°01</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span><span>2027</span></div>
+
+    <div class="seal fade" style="--d:2.4s" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <defs><path id="c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <text><textPath href="#c">MAREVO · AQUA ATELIER · EST. 2027 ·</textPath></text>
+      </svg>
+      <span class="core">M</span>
+    </div>
+  </div>
+
+  <div class="grain"></div>
+</section>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let seen = null; try { seen = sessionStorage.getItem('marevo-seen'); } catch(e){}
+  const wait = reduce || seen ? 0 : 1100;
+  const imgs = [...document.images];
+  const ready = Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })));
+  const water = document.getElementById('water');
+  const vid = document.getElementById('waterVid');
+  vid.addEventListener('error', () => water.classList.add('fallback'), true);
+  function startWater(){
+    setTimeout(() => {
+      water.style.opacity = 1; document.getElementById('shade').style.opacity = 1;
+      if(reduce){ vid.pause(); return; }
+      const p = vid.play(); if(p) p.catch(() => water.classList.add('fallback'));
+    }, reduce ? 0 : 1500);
+  }
+  Promise.all([ready, new Promise(r => setTimeout(r, wait))]).then(() => {
+    document.body.classList.add('loaded');
+    try { sessionStorage.setItem('marevo-seen','1'); } catch(e){}
+    startWater();
+  });
+
+  const megas = document.querySelectorAll('.mega');
+  const pod = document.getElementById('pod');
+  if(!reduce && matchMedia('(pointer:fine)').matches){
+    let tx=0,ty=0,cx=0,cy=0;
+    addEventListener('pointermove', e => { tx = e.clientX/innerWidth-.5; ty = e.clientY/innerHeight-.5; });
+    (function loop(){
+      cx += (tx-cx)*.05; cy += (ty-cy)*.05;
+      megas[0].style.translate = `${cx*-26}px ${cy*-12}px`;
+      pod.style.translate = water.style.translate = document.getElementById('shade').style.translate = `${cx*14}px ${cy*8}px`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* water surface under the cursor */
+  if(!reduce){
+    const wc = document.getElementById('ripples'), wx = wc.getContext('2d');
+    const S = 4; let gw, gh, a, b, img;
+    const size = () => {
+      gw = Math.ceil(wc.clientWidth/S); gh = Math.ceil(wc.clientHeight/S);
+      wc.width = gw; wc.height = gh; a = new Float32Array(gw*gh); b = new Float32Array(gw*gh); img = wx.createImageData(gw, gh);
+    };
+    size(); addEventListener('resize', size);
+    const disturb = (px, py, r, f) => {
+      const cx = px/S|0, cy = py/S|0;
+      for(let y=-r;y<=r;y++) for(let x=-r;x<=r;x++){
+        const X=cx+x, Y=cy+y; if(X<1||Y<1||X>=gw-1||Y>=gh-1||x*x+y*y>r*r) continue;
+        a[Y*gw+X] += f*(1-(x*x+y*y)/(r*r+1));
+      }
+    };
+    const hero = document.getElementById('hero');
+    let lx = null, ly = null;
+    hero.addEventListener('pointermove', e => {
+      const r = wc.getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top;
+      if(lx !== null){
+        const n = Math.min(8, Math.ceil(Math.hypot(x-lx, y-ly)/12));
+        for(let i=1;i<=n;i++) disturb(lx+(x-lx)*i/n, ly+(y-ly)*i/n, 3, 70);
+      }
+      lx = x; ly = y;
+    });
+    hero.addEventListener('pointerleave', () => { lx = ly = null; });
+    hero.addEventListener('pointerdown', e => { const r = wc.getBoundingClientRect(); disturb(e.clientX-r.left, e.clientY-r.top, 7, 380); });
+    (function step(){
+      for(let y=1;y<gh-1;y++) for(let x=1;x<gw-1;x++){
+        const i = y*gw+x;
+        b[i] = ((a[i-1]+a[i+1]+a[i-gw]+a[i+gw])*.5 - b[i]) * .975;
+      }
+      [a, b] = [b, a];
+      const d = img.data;
+      for(let i=0;i<a.length;i++){
+        const sl = a[i] - (a[i+gw+1] || 0);
+        const v = sl > 0 ? sl*.7 : -sl*.35;
+        const j = i*4;
+        d[j]=170; d[j+1]=240; d[j+2]=250; d[j+3]=Math.min(150, v);
+      }
+      wx.putImageData(img, 0, 0);
+      requestAnimationFrame(step);
+    })();
+  }
+}
+</script>
+</body>
+</html>
