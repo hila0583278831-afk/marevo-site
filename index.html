@@ -63,7 +63,7 @@
       radial-gradient(50% 60% at 0% 100%, rgba(30,64,175,.16), transparent 70%),
       linear-gradient(160deg, #24272d 0%, #1b1d22 45%, #121418 100%);
   }
-  .grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  .grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.035;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
   /* nav */
@@ -298,7 +298,8 @@
   .wq{position:absolute;inset:0;pointer-events:none}
   .wq .q{position:absolute;left:0;top:0;width:var(--s);height:var(--s);--s:150px;will-change:transform;color:#fff}
   .wq .q .qb{position:relative;animation:none;transition:none}
-  .wq .q .qb::before{background-color:rgba(4,60,72,.42)}
+  .wq .q .qb::after{animation:none;mix-blend-mode:normal;opacity:.35}
+  .wq .q .qb::before{background-color:rgba(4,60,72,.42);backdrop-filter:none;-webkit-backdrop-filter:none}
   .wq .q .qb-in{width:74%}
   .wq .q p{font-size:13px;line-height:1.2;margin-bottom:5px}
   .wq .q span{display:block;font-size:9px;letter-spacing:.04em;color:rgba(230,250,255,.7)}
@@ -378,10 +379,11 @@
   .dive canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
   .dw{position:absolute;inset:0;opacity:0}
   .dv{position:absolute;left:0;top:0;width:var(--w);background:none;border:0;padding:0;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
-  .dv-m{position:relative;display:block;filter:brightness(.8) saturate(.85) contrast(1.05) drop-shadow(0 40px 40px rgba(0,25,45,.55));transition:filter .4s;pointer-events:none}
+  .dv-m{position:relative;display:block;filter:brightness(.8) saturate(.85) contrast(1.05);transition:filter .4s;pointer-events:none}
   .dv-m img{display:block;width:100%;height:auto}
+  .dv::before{content:"";position:absolute;left:12%;right:12%;bottom:-2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,25,45,.6),transparent);pointer-events:none}
   .dv-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-  .dv:hover .dv-m,.dv:focus-visible .dv-m{filter:brightness(1) saturate(1) drop-shadow(0 0 40px rgba(63,224,236,.45)) drop-shadow(0 40px 40px rgba(0,25,45,.55))}
+  .dv:hover .dv-m,.dv:focus-visible .dv-m{filter:brightness(1.05) saturate(1.05)}
   .dv.spin .dv-m{animation:dvspin 1.4s cubic-bezier(.3,.1,.2,1)}
   @keyframes dvspin{from{transform:perspective(900px) rotateY(0)}to{transform:perspective(900px) rotateY(360deg)}}
   .dv-l{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);white-space:nowrap;font-size:15px;color:rgba(230,250,255,.85);opacity:0;transition:opacity .4s,transform .4s;display:grid;gap:2px;text-align:center;text-shadow:0 2px 12px rgba(0,20,35,.8)}
@@ -660,10 +662,10 @@
   <div class="dive" id="dive" aria-label="עולם המים">
     <canvas id="diveGl" aria-hidden="true"></canvas>
     <div class="dw" id="dw">
-      <button class="dv" data-a="0" data-y="4" data-s="1" style="--w:min(80vw,100vh)"><span class="dv-m"><img src="assets/hydro-diver.webp" alt="HYDRO·ONE"><video src="assets/hydro-diver.mp4" autoplay muted loop playsinline aria-hidden="true" style="-webkit-mask-image:url(assets/hydro-diver.webp);mask-image:url(assets/hydro-diver.webp)"></video></span><span class="dv-l"><b dir="ltr">HYDRO·ONE</b>אופני מים. לחצו לסיבוב</span></button>
-      <button class="dv" data-a="1.57" data-y="-6" data-s="1" style="--w:min(80vw,120vh)"><span class="dv-m"><img src="assets/row-diver.webp" alt="ROW·ONE"><video src="assets/row-diver.mp4" autoplay muted loop playsinline aria-hidden="true" style="-webkit-mask-image:url(assets/row-diver.webp);mask-image:url(assets/row-diver.webp)"></video></span><span class="dv-l"><b dir="ltr">ROW·ONE</b>חתירה מתחת למים. לחצו לסיבוב</span></button>
-      <button class="dv" data-a="3.14" data-y="2" data-s="1" style="--w:min(80vw,110vh)"><span class="dv-m"><img src="assets/stride-diver.webp" alt="STRIDE·ONE"><video src="assets/stride-diver.mp4" autoplay muted loop playsinline aria-hidden="true" style="-webkit-mask-image:url(assets/stride-diver.webp);mask-image:url(assets/stride-diver.webp)"></video></span><span class="dv-l"><b dir="ltr">STRIDE·ONE</b>הליכה מתחת למים. לחצו לסיבוב</span></button>
-      <button class="dv" data-a="4.71" data-y="-3" data-s="1" style="--w:min(80vw,110vh)"><span class="dv-m"><img src="assets/lift-diver.webp" alt="LIFT·ONE"><video src="assets/lift-diver.mp4" autoplay muted loop playsinline aria-hidden="true" style="-webkit-mask-image:url(assets/lift-diver.webp);mask-image:url(assets/lift-diver.webp)"></video></span><span class="dv-l"><b dir="ltr">LIFT·ONE</b>כוח מתחת למים. לחצו לסיבוב</span></button>
+      <button class="dv" data-a="0" data-y="4" data-s="1" style="--w:min(80vw,100vh)"><span class="dv-m"><img src="assets/hydro-diver.webp" loading="lazy" decoding="async" alt="HYDRO·ONE"><video src="assets/hydro-diver.mp4" preload="none" muted loop playsinline aria-hidden="true" style="-webkit-mask-image:url(assets/hydro-diver.webp);mask-image:url(assets/hydro-diver.webp)"></video></span><span class="dv-l"><b dir="ltr">HYDRO·ONE</b>אופני מים. לחצו לסיבוב</span></button>
+      <button class="dv" data-a="1.57" data-y="-6" data-s="1" style="--w:min(80vw,120vh)"><span class="dv-m"><img src="assets/row-diver.webp" loading="lazy" decoding="async" alt="ROW·ONE"><video src="assets/row-diver.mp4" preload="none" muted loop playsinline aria-hidden="true" style="-webkit-mask-image:url(assets/row-diver.webp);mask-image:url(assets/row-diver.webp)"></video></span><span class="dv-l"><b dir="ltr">ROW·ONE</b>חתירה מתחת למים. לחצו לסיבוב</span></button>
+      <button class="dv" data-a="3.14" data-y="2" data-s="1" style="--w:min(80vw,110vh)"><span class="dv-m"><img src="assets/stride-diver.webp" loading="lazy" decoding="async" alt="STRIDE·ONE"><video src="assets/stride-diver.mp4" preload="none" muted loop playsinline aria-hidden="true" style="-webkit-mask-image:url(assets/stride-diver.webp);mask-image:url(assets/stride-diver.webp)"></video></span><span class="dv-l"><b dir="ltr">STRIDE·ONE</b>הליכה מתחת למים. לחצו לסיבוב</span></button>
+      <button class="dv" data-a="4.71" data-y="-3" data-s="1" style="--w:min(80vw,110vh)"><span class="dv-m"><img src="assets/lift-diver.webp" loading="lazy" decoding="async" alt="LIFT·ONE"><video src="assets/lift-diver.mp4" preload="none" muted loop playsinline aria-hidden="true" style="-webkit-mask-image:url(assets/lift-diver.webp);mask-image:url(assets/lift-diver.webp)"></video></span><span class="dv-l"><b dir="ltr">LIFT·ONE</b>כוח מתחת למים. לחצו לסיבוב</span></button>
     </div>
     <svg class="mask" id="mask" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -836,6 +838,9 @@
     startWater();
   });
 
+  /* pause hero work while the hero is off screen */
+  window.__heroVis = true;
+  new IntersectionObserver(es => { window.__heroVis = es[0].isIntersecting; const v = document.getElementById('waterVid'); if(v){ if(window.__heroVis){ v.play && v.play().catch(()=>{}); } else v.pause(); } }).observe(document.getElementById('track'));
   const megas = document.querySelectorAll('.mega');
   const pod = document.getElementById('pod');
   /* float + 3D tilt toward the cursor, with the reflection moving the other way */
@@ -845,6 +850,7 @@
     let tx=0,ty=0,cx=0,cy=0;
     if(fine) addEventListener('pointermove', e => { tx = e.clientX/innerWidth-.5; ty = e.clientY/innerHeight-.5; });
     (function loop(t){
+      if(!window.__heroVis || document.getElementById('hero').classList.contains('diving')){ requestAnimationFrame(loop); return; }
       cx += (tx-cx)*.06; cy += (ty-cy)*.06;
       const f = Math.sin(t/900)*18, r = Math.sin(t/1400)*2.2;
       megas.forEach(m => m.style.translate = `${cx*-26}px ${cy*-12}px`);
@@ -984,6 +990,7 @@
       btn.classList.add('go'); if(!reduce) bubbles();
     });
     (function spin(t){
+      if(!window.__heroVis){ requestAnimationFrame(spin); return; }
       if(t > until) target = 0;
       vel += (target - vel) * (target ? .06 : .025);
       if(vel < .05 && !target){ vel = 0; btn.classList.remove('go'); }
@@ -1007,7 +1014,9 @@
       wc.width = gw; wc.height = gh; a = new Float32Array(gw*gh); b = new Float32Array(gw*gh); img = wx.createImageData(gw, gh);
     };
     size(); addEventListener('resize', size);
+    let active = 0;
     const disturb = (px, py, r, f) => {
+      active = 240;
       const cx = px/S|0, cy = py/S|0;
       for(let y=-r;y<=r;y++) for(let x=-r;x<=r;x++){
         const X=cx+x, Y=cy+y; if(X<1||Y<1||X>=gw-1||Y>=gh-1||x*x+y*y>r*r) continue;
@@ -1027,6 +1036,8 @@
     hero.addEventListener('pointerleave', () => { lx = ly = null; });
     hero.addEventListener('pointerdown', e => { const r = wc.getBoundingClientRect(); disturb(e.clientX-r.left, e.clientY-r.top, 7, 380); });
     (function step(){
+      if(!active || !window.__heroVis){ requestAnimationFrame(step); return; }
+      if(--active === 0){ a.fill(0); b.fill(0); wx.clearRect(0, 0, gw, gh); requestAnimationFrame(step); return; }
       for(let y=1;y<gh-1;y++) for(let x=1;x<gw-1;x++){
         const i = y*gw+x;
         b[i] = ((a[i-1]+a[i+1]+a[i-gw]+a[i+gw])*.5 - b[i]) * .975;
@@ -1105,7 +1116,7 @@
     let W = 0, H = 0, S = 150, gap = 0, qs = [], nextQ = 0;
     const waveY = (x, t) => H*.56 + Math.sin(x*.0042 + t*.35)*H*.09 + Math.sin(x*.0091 + t*.22 + 1.3)*H*.035;
     const build = () => {
-      W = wrap.clientWidth; H = wrap.clientHeight; const d = Math.min(devicePixelRatio || 1, 2);
+      W = wrap.clientWidth; H = wrap.clientHeight; const d = Math.min(devicePixelRatio || 1, 1.25);
       cv.width = Math.round(W*d); cv.height = Math.round(H*d); ctx.setTransform(d,0,0,d,0,0);
       S = innerWidth > 700 ? 150 : 118; gap = S * 1.22;
       const n = Math.ceil(W / gap) + 2;
@@ -1237,7 +1248,9 @@ void main(){
         device.style.transformOrigin = `${ox}px ${oy}px`;
         device.style.transform = `translate(${((innerWidth/2 - px) * z).toFixed(1)}px, ${((innerHeight/2 - py) * z).toFixed(1)}px) scale(${S.toFixed(3)})`;
       } else if(hero.classList.contains('diving')){ hero.classList.remove('diving'); device.style.transform = ''; device.style.transformOrigin = ''; devRect = null; }
-      dive.classList.toggle('on', enter > 0);
+      const on = enter > 0;
+      if(on !== dive.classList.contains('on')) dive.querySelectorAll('video').forEach(v => { if(on){ v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause(); });
+      dive.classList.toggle('on', on);
       cv.style.opacity = dw.style.opacity = enter.toFixed(3);
       mask.style.opacity = enter.toFixed(3);
       mask.style.transform = `scale(${(1.7 - .7 * ease(enter) + exit * 1.4).toFixed(3)})`;
